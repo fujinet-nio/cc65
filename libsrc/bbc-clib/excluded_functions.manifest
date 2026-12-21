@@ -67,9 +67,9 @@ _creat
 _ctime
 _cvline
 _cvlinexy
-_dirs
+bbc_dirs
 _exit
-_exit_main
+bbc_exit_main
 _fclose
 _fdopen
 _feof
@@ -97,7 +97,7 @@ _getenv
 _getopt
 _gets
 _gmtime
-_install_brk_handler_global
+bbc_install_brk_handler_global
 _localeconv
 _localtime
 _lseek
@@ -112,7 +112,7 @@ _optarg
 _opterr
 _optind
 _optopt
-_osfind
+bbc_osfind
 _perror
 _posix_memalign
 _printf
@@ -129,12 +129,12 @@ _remove
 _rename
 _reset_irq
 _revers
-_revflag
+bbc_revflag
 _rewind
 _rmdir
 _scanf
-_set_brk_ret
-_set_brk_ret_debug
+bbc_set_brk_ret
+bbc_set_brk_ret_debug
 _set_irq
 _setlocale
 _signal
@@ -160,7 +160,7 @@ _textcolor
 _time
 _uname
 _ungetc
-_uninstall_brk_handler_global
+bbc_uninstall_brk_handler_global
 _unlink
 _vfprintf
 _vfscanf

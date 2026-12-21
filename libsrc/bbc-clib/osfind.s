@@ -21,13 +21,13 @@
 ; Y=0 will close all files, otherwise the file whose channel number is given in Y will be closed.
 ; On exit C, N, V and Z are undefined and D=0. The interrupt state is preserved, however interrupts may be enabled during the operation
 
-        .export         _osfind
+        .export         bbc_osfind
         .import         popa
         .importzp       ptr1
 
 OSFIND = $FFCE
 
-_osfind:
+bbc_osfind:
         ; name is in A/X (low/high byte of pointer)
         sta     ptr1
         stx     ptr1+1

@@ -9,7 +9,7 @@
         .export         _exit
         .export         __STARTUP__ : absolute = 1      ; Mark as startup
         .export         __Cstart
-        .export         _exit_main
+        .export         bbc_exit_main
 
         .import         initlib, donelib
         .import         zerobss
@@ -25,8 +25,8 @@
         .import         cursor
         .import         setcursor
 
-        .import         _install_brk_handler_global
-        .import         _uninstall_brk_handler_global
+        .import         bbc_install_brk_handler_global
+        .import         bbc_uninstall_brk_handler_global
 
         .import         detect_clib_rom
         .import         clib_rom_available
@@ -73,7 +73,7 @@ rom_found:
         lda     EVNTV + 1
         sta     oldeventv + 1
 
-        jsr     _install_brk_handler_global
+        jsr     bbc_install_brk_handler_global
         plp
 
         ; Leave Escape as an OSRDCH/cgetc character. Enabling EVNTV Escape
@@ -89,7 +89,7 @@ rom_found:
 
         jsr     callmain
 
-_exit_main:
+bbc_exit_main:
         ; Save the exit code in user flag
         tax
         ldy     #$FF
@@ -108,7 +108,7 @@ _exit_main:
 @skip_disable:
         php
         sei
-        jsr     _uninstall_brk_handler_global
+        jsr     bbc_uninstall_brk_handler_global
 
         ; restore event handler
         lda     oldeventv
@@ -135,7 +135,7 @@ exit:
 ; force return to OS, restoring SP will remove any potential return calls no longer needed
 _exit:  ldx     save_s
         txs
-        jmp     _exit_main
+        jmp     bbc_exit_main
 
 eschandler:
         php     ;push flags
