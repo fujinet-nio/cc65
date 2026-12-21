@@ -411,8 +411,8 @@ aulong := $827A
 axlong := $827D
         .export         axulong ; vectored
 axulong := $8280
-        .export         bbc_close_file ; vectored
-bbc_close_file := $8118
+        .export         _bbc_close_file ; vectored
+_bbc_close_file := $8118
         .export         bbc_exit_hook ; vectored
 bbc_exit_hook := $868B
         .export         bcasta ; vectored
