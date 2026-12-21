@@ -13,7 +13,7 @@
         .import         osfile_callosfile
         .import         xosfile_ret_read_delete_load
         .import         _clear_brk_ret
-        .import         _set_brk_ret
+        .import         bbc_set_brk_ret
         .import         ldaxysp
         .import         addysp
         .importzp       c_sp
@@ -36,7 +36,7 @@
         jsr     ldaxysp
         jsr     osfile_store_fn
 
-        jsr     _set_brk_ret
+        jsr     bbc_set_brk_ret
         bne     er
 
         lda     #OSFile_Delete

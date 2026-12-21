@@ -11,6 +11,9 @@
  * OSBYTE operations and variables that are meaningful on the
  * BBC Micro MOS. The RISC OS-only configure and extended
  * variable constants have been removed.
+ *
+ * Only the constants are provided. Call OSBYTE directly via the MOS entry
+ * point at &FFF4.
  */
 
 #ifndef types_H
@@ -87,47 +90,5 @@ typedef byte osbyte_var;
 #define osbyte_CAPS_LOCK                        0x4u
 
 /* Function declarations */
-extern os_error *xos_byte (osbyte_op op,
-      int r1,
-      int r2,
-      int *r1_out,
-      int *r2_out);
-extern void os_byte (osbyte_op op,
-      int r1,
-      int r2,
-      int *r1_out,
-      int *r2_out);
-
-extern os_error *xosbyte (osbyte_op op,
-      int r1,
-      int r2);
-extern void osbyte (osbyte_op op,
-      int r1,
-      int r2);
-
-extern os_error *xosbyte1 (osbyte_op op,
-      int r1,
-      int r2,
-      int *r1_out);
-extern int osbyte1 (osbyte_op op,
-      int r1,
-      int r2);
-
-extern os_error *xosbyte2 (osbyte_op op,
-      int r1,
-      int r2,
-      int *r2_out);
-extern int osbyte2 (osbyte_op op,
-      int r1,
-      int r2);
-
-extern os_error *xosbyte_read (osbyte_var var,
-      int *value);
-extern int osbyte_read (osbyte_var var);
-
-extern os_error *xosbyte_write (osbyte_var var,
-      int value);
-extern void osbyte_write (osbyte_var var,
-      int value);
 
 #endif

@@ -35,39 +35,32 @@
 
 #define osfile_FILE_TYPE_SHIFT                  8
 
-extern void osfile_write (char const *file_name,
+extern void __cdecl__ osfile_write (char const *file_name,
       bits32 load_addr,
       bits32 exec_addr,
       fileswitch_attr attr);
 
-extern void osfile_write_load (char const *file_name,
+extern void __cdecl__ osfile_write_load (char const *file_name,
       bits32 load_addr);
 
-extern void osfile_write_exec (char const *file_name,
+extern void __cdecl__ osfile_write_exec (char const *file_name,
       bits32 exec_addr);
 
-extern void osfile_write_attr (char const *file_name,
+extern void __cdecl__ osfile_write_attr (char const *file_name,
       fileswitch_attr attr);
 
-extern os_error *xosfile_delete (char const *file_name,
+extern os_error * __cdecl__ xosfile_delete (char const *file_name,
       fileswitch_object_type *obj_type,
       bits32 *load_addr,
       bits32 *exec_addr,
       long *size,
       fileswitch_attr *attr);
-extern fileswitch_object_type osfile_delete (char const *file_name,
+extern fileswitch_object_type __cdecl__ osfile_delete (char const *file_name,
       bits32 *load_addr,
       bits32 *exec_addr,
       long *size,
       fileswitch_attr *attr);
 
-extern os_error * __cdecl__ xosfile_load (char const *file_name,
-      byte *addr,
-      fileswitch_object_type *obj_type,
-      bits32 *load_addr,
-      bits32 *exec_addr,
-      long *size,
-      fileswitch_attr *attr);
 extern fileswitch_object_type __cdecl__ osfile_load (char const *file_name,
       byte *addr,
       bits32 *load_addr,
@@ -75,24 +68,13 @@ extern fileswitch_object_type __cdecl__ osfile_load (char const *file_name,
       long *size,
       fileswitch_attr *attr);
 
-extern os_error *xosfile_save (char const *file_name,
-      bits32 load_addr,
-      bits32 exec_addr,
-      byte const *data,
-      byte const *end);
-extern void osfile_save (char const *file_name,
+extern void __cdecl__ osfile_save (char const *file_name,
       bits32 load_addr,
       bits32 exec_addr,
       byte const *data,
       byte const *end);
 
-extern os_error *xosfile_read (char const *file_name,
-      fileswitch_object_type *obj_type,
-      bits32 *load_addr,
-      bits32 *exec_addr,
-      long *size,
-      fileswitch_attr *attr);
-extern fileswitch_object_type osfile_read (char const *file_name,
+extern fileswitch_object_type __cdecl__ osfile_read (char const *file_name,
       bits32 *load_addr,
       bits32 *exec_addr,
       long *size,

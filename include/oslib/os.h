@@ -5,8 +5,6 @@
 #ifndef os_H
 #define os_H
 
-void OSWRCH(char);
-void OSASCI(char);
 
 #ifndef types_H
 #include "oslib/types.h"
@@ -27,6 +25,8 @@ struct os_colour_pair
    {  os_colour on;
       os_colour off;
    };
+
+typedef struct os_error os_error;
 
 struct os_error
    {  byte errnum;

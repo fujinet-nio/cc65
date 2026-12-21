@@ -28,6 +28,9 @@
 
 typedef byte fileswitch_object_type;
 
+/* File attributes, as in the 32 bit attribute word of OSFILE */
+typedef bits32 fileswitch_attr;
+
 #define fileswitch_NOT_FOUND    ((fileswitch_object_type) 0x0u)
 #define fileswitch_IS_FILE      ((fileswitch_object_type) 0x1u)
 #define fileswitch_IS_DIR       ((fileswitch_object_type) 0x2u)
