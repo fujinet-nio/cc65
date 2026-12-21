@@ -766,9 +766,33 @@ EXELIST_lynx = \
 EXELIST_supervision = \
 	minimal
 
-# none of the testcode can work on the bbc (no library support)
+# omitted: clock-test cpeek-test deb em-test ft joy-test mouse-test ser-test
+# (no library support on the bbc)
 EXELIST_bbc = \
-	notavailable
+	arg-test \
+	clock \
+	conio \
+	cprintf \
+	cursor \
+	dir-test \
+	div-test \
+	exec-test1 \
+	exec-test2 \
+	fileio-test \
+	getopt-test \
+	heaptest \
+	minimal \
+	moddiv-test \
+	mul-test \
+	posixio-test \
+	rename-test \
+	scanf-test \
+	seek \
+	strdup-test \
+	strnlen \
+	stroserror-test \
+	strqtok-test \
+	uname-test
 
 # none of the testcode can work on lunix (no library support)
 EXELIST_lunix = \

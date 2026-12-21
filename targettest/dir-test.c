@@ -55,11 +55,13 @@ int main(void)
     printf("contents of \"%s\":\n", name);
     while ((E = readdir (D)) != 0) {
         printf ("dirent.d_name[] : \"%s\"\n", E->d_name);
-#if !defined(__ATARI__)
+#if !defined(__ATARI__) && !defined(__BBC__)
         printf ("dirent.d_blocks : %10u\n",   E->d_blocks);
 #endif
+#if !defined(__BBC__)
         printf ("dirent.d_type   : %10d\n",   E->d_type);
-#if !defined(__APPLE2__) && !defined(__ATARI__)
+#endif
+#if !defined(__APPLE2__) && !defined(__ATARI__) && !defined(__BBC__)
         printf ("telldir()       : %10lu\n",  telldir (D));
 #endif
         printf ("---\n");
@@ -71,12 +73,12 @@ int main(void)
 
                 case 'q':
                     goto done;
-#if !defined(__APPLE2__) && !defined(__ATARI__)
+#if !defined(__APPLE2__) && !defined(__ATARI__) && !defined(__BBC__)
                 case 'r':
                     seekdir (D, E->d_off);
                     break;
 #endif
-#if !defined(__ATARI__)
+#if !defined(__ATARI__) && !defined(__BBC__)
                 case 's':
                     rewinddir (D);
                     break;

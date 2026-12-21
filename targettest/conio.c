@@ -123,11 +123,11 @@ void peektest(void)
         buf[j] = cpeekc();
 #endif
 // TODO: cpeekcolor() implementation missing for those:
-#if !defined(__TELESTRAT__)
+#if !defined(__TELESTRAT__) && !defined(__BBC__)
         cbuf[j] = cpeekcolor();
 #endif
 // TODO: cpeekrevers() implementation missing for those:
-#if !defined(__TELESTRAT__)
+#if !defined(__TELESTRAT__) && !defined(__BBC__)
         rbuf[j] = cpeekrevers();
 #endif
     }
@@ -293,7 +293,7 @@ void main(void)
                         (void)bgcolor(bgcol);
                         break;
 #endif
-#ifdef CH_F8
+#if defined(CH_F8) && !defined(__BBC__) /* f8 is the same as cursor left */
                     case CH_F8:
                         bgcol = (bgcol - 1) & 0x0f;
                         (void)bgcolor(bgcol);

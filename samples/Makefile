@@ -250,7 +250,9 @@ EXELIST_atmos =    \
         tgidemo
 
 EXELIST_bbc = \
-        notavailable
+        checkversion \
+        hello      \
+        sieve
 
 EXELIST_c64 =      \
         ascii      \
