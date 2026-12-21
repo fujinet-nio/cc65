@@ -1,4 +1,4 @@
-        ; 458 symbol(s) vectored through the fixed jump table at $8100
+        ; 474 symbol(s) vectored through the fixed jump table at $8100
         .export         ARGSV
 ARGSV := $000214
         .export         BGETV
@@ -113,27 +113,44 @@ _OSWRCH := $00FFEE
         ; skipping symbol __ZP_LAST__
         ; skipping symbol __ZP_SIZE__
         ; skipping symbol __ZP_START__
-        ; skipping symbol ___bzero
-        ; skipping symbol ___heapblocksize
-        ; skipping symbol ___osmaperrno
-        ; skipping symbol ___setjmp
-        ; skipping symbol ___stroserror
-        ; skipping symbol ___swap
-        ; skipping symbol __cos
-        ; skipping symbol __ctype
-        ; skipping symbol __ctypeidx
-        ; skipping symbol __hextab
-        ; skipping symbol __longminstr
-        ; skipping symbol __sin
-        ; skipping symbol __sys_errlist
-        ; skipping symbol __sys_oserrlist
-        ; skipping symbol __sysuname
+        .export         ___bzero ; vectored
+___bzero := $865E
+        .export         ___heapblocksize ; vectored
+___heapblocksize := $8661
+        .export         ___osmaperrno ; vectored
+___osmaperrno := $8664
+        .export         ___setjmp ; vectored
+___setjmp := $8667
+        .export         ___stroserror ; vectored
+___stroserror := $866A
+        .export         ___swap ; vectored
+___swap := $866D
+        .export         __cos ; vectored
+__cos := $8670
+        .export         __ctype
+__ctype := $00AECB
+        .export         __ctypeidx
+__ctypeidx := $00AED6
+        .export         __hextab
+__hextab := $00AEAF
+        .export         __longminstr
+__longminstr := $00AEBF
+        .export         __sin ; vectored
+__sin := $8673
+        .export         __sys_errlist
+__sys_errlist := $00AF56
+        .export         __sys_oserrlist
+__sys_oserrlist := $00B0D1
+        .export         __sysuname ; vectored
+__sysuname := $8676
         .export         _abs ; vectored
 _abs := $8100
         .export         _atoi ; vectored
 _atoi := $8103
         .export         _atol ; vectored
 _atol := $8106
+        .export         _bbc_osfind ; vectored
+_bbc_osfind := $81BD
         .export         _bzero ; vectored
 _bzero := $8109
         .export         _cclear ; vectored
@@ -144,10 +161,10 @@ _cclearxy := $810F
 _chline := $8112
         .export         _chlinexy ; vectored
 _chlinexy := $8115
-        .export         _closedir
-_closedir := $009096
-        .export         _cpeekc
-_cpeekc := $0090AF
+        .export         _closedir ; vectored
+_closedir := $8679
+        .export         _cpeekc ; vectored
+_cpeekc := $867C
         .export         _cputc ; vectored
 _cputc := $811B
         .export         _cputcxy ; vectored
@@ -160,8 +177,8 @@ _decompress_lzsa1 := $8124
 _decompress_lzsa2 := $8127
         .export         _decompress_zx02 ; vectored
 _decompress_zx02 := $812A
-        .export         _decompress_zx02_fast
-_decompress_zx02_fast := $00AE03
+        .export         _decompress_zx02_fast ; vectored
+_decompress_zx02_fast := $867F
         .export         _div ; vectored
 _div := $812D
         .export         _doesclrscrafterexit ; vectored
@@ -258,10 +275,10 @@ _osfile_write_attr := $81B4
 _osfile_write_exec := $81B7
         .export         _osfile_write_load ; vectored
 _osfile_write_load := $81BA
-        .export         _rewinddir
-_rewinddir := $0091C8
-        .export         _seekdir
-_seekdir := $0091A7
+        .export         _rewinddir ; vectored
+_rewinddir := $8682
+        .export         _seekdir ; vectored
+_seekdir := $8685
         .export         _stpcpy ; vectored
 _stpcpy := $81C0
         .export         _strcasecmp ; vectored
@@ -316,8 +333,8 @@ _strupr := $8208
 _strxfrm := $820B
         .export         _system ; vectored
 _system := $820E
-        .export         _telldir
-_telldir := $009190
+        .export         _telldir ; vectored
+_telldir := $8688
         .export         _toascii ; vectored
 _toascii := $8211
         .export         _tolower ; vectored
@@ -396,10 +413,8 @@ axlong := $827D
 axulong := $8280
         .export         bbc_close_file ; vectored
 bbc_close_file := $8118
-        .export         bbc_exit_hook
-bbc_exit_hook := $00921A
-        .export         _bbc_osfind ; vectored
-_bbc_osfind := $81BD
+        .export         bbc_exit_hook ; vectored
+bbc_exit_hook := $868B
         .export         bcasta ; vectored
 bcasta := $8283
         .export         bcastax ; vectored
