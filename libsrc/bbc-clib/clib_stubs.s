@@ -149,6 +149,8 @@ _abs := $8100
 _atoi := $8103
         .export         _atol ; vectored
 _atol := $8106
+        .export         _bbc_close_file ; vectored
+_bbc_close_file := $8118
         .export         _bbc_osfind ; vectored
 _bbc_osfind := $81BD
         .export         _bzero ; vectored
@@ -411,8 +413,6 @@ aulong := $827A
 axlong := $827D
         .export         axulong ; vectored
 axulong := $8280
-        .export         _bbc_close_file ; vectored
-_bbc_close_file := $8118
         .export         bbc_exit_hook ; vectored
 bbc_exit_hook := $868B
         .export         bcasta ; vectored
