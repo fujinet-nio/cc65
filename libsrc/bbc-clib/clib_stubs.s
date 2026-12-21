@@ -398,8 +398,8 @@ axulong := $8280
 bbc_close_file := $8118
         .export         bbc_exit_hook
 bbc_exit_hook := $00921A
-        .export         bbc_osfind ; vectored
-bbc_osfind := $81BD
+        .export         _bbc_osfind ; vectored
+_bbc_osfind := $81BD
         .export         bcasta ; vectored
 bcasta := $8283
         .export         bcastax ; vectored

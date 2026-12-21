@@ -112,7 +112,7 @@ _optarg
 _opterr
 _optind
 _optopt
-bbc_osfind
+_bbc_osfind
 _perror
 _posix_memalign
 _printf
