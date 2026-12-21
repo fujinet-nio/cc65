@@ -12,7 +12,7 @@
         .import         osfile_store_fn
         .import         osfile_callosfile
         .import         xosfile_ret_read_delete_load
-        .import         _clear_brk_ret
+        .import         bbc_disarm_brk_ret
         .import         bbc_set_brk_ret
         .import         ldaxysp
         .import         addysp
@@ -48,7 +48,7 @@
 
         ldy     #18 + 12
         jsr     xosfile_ret_read_delete_load
-        jsr     _clear_brk_ret
+        jsr     bbc_disarm_brk_ret
         lda     #0
         tax
         rts
