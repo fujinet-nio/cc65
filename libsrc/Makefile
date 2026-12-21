@@ -63,7 +63,8 @@ TARGETS = agat         \
           supervision  \
           sym1         \
           telestrat    \
-          bbc
+          bbc          \
+          bbc-clib
 
 TARGETTEST = none     \
              sim6502  \
@@ -227,6 +228,18 @@ ifeq ($(TARGET), bbc)
   SRCDIRS += bbc/oslib
 endif
 
+ifeq ($(TARGET), bbc-clib)
+  CA65FLAGS += -I bbc
+  # bbc-clib files take precedence (vpath uses the first match) ...
+  SRCDIRS += bbc-clib
+  # ... and the rest comes from the normal bbc library
+  SRCDIRS += bbc
+  SRCDIRS += bbc/oslib
+endif
+
+# ROM targets that use manifest-driven function selection
+ROM_TARGETS = bbc-clib
+
 SRCDIRS += common   \
            conio    \
            dbg      \
@@ -245,6 +258,16 @@ OBJS := $(patsubst %.s,%.o,$(foreach dir,$(SRCDIRS),$(wildcard $(dir)/*.s)))
 OBJS += $(patsubst %.c,%.o,$(foreach dir,$(SRCDIRS),$(wildcard $(dir)/*.c)))
 
 OBJS := $(addprefix ../libwrk/$(TARGET)/,$(sort $(notdir $(OBJS))))
+
+# ROM handling: if the target has an "inc_objs.mk" file it lists the objects
+# that must be built from the full set, everything else is provided by the ROM
+ifneq ($(wildcard $(TARGET)/inc_objs.mk),)
+-include $(TARGET)/inc_objs.mk
+
+ifneq ($(strip $(INC_CLIB_OBJS)),)
+  OBJS := $(filter $(addprefix ../libwrk/$(TARGET)/,$(INC_CLIB_OBJS)),$(OBJS))
+endif
+endif
 
 DEPS = $(OBJS:.o=.d)
 
@@ -343,7 +366,8 @@ $(EXTRA_OBJS): | ../lib
 
 ../lib/$(TARGET).lib: $(OBJS) | ../lib
 	$(if $(QUIET),@echo $(TARGET) - $<)
-	$(AR65) a $@ $?
+	$(if $(filter $(TARGET),$(ROM_TARGETS)),rm -f $@)
+	$(AR65) a $@ $(if $(filter $(TARGET),$(ROM_TARGETS)),$^,$?)
 
 ../libwrk/$(TARGET) ../target/$(TARGET)/util:
 	@$(call MKDIR,$@)
