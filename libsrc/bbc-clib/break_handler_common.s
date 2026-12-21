@@ -7,7 +7,7 @@
 
 ; This version for bbc-clib ensures CLIB ROM is paged in before calling CLIB code or returning to C.
 
-        .export  bbc_disarm_brk_ret
+        .export  _bbc_disarm_brk_ret
         .export  brkhandler
         .export  bh_brkret, bh_rtsto, bh_olds, bh_oldbrkv, bh_installed
         .export  bh_mode, bh_dbg_entry
@@ -38,7 +38,7 @@ select_clib:
         sta     ROMSEL
         rts
 
-bbc_disarm_brk_ret:
+_bbc_disarm_brk_ret:
         php
         sei
         lda     #$00

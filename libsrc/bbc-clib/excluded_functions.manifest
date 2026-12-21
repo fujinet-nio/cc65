@@ -133,8 +133,8 @@ bbc_revflag
 _rewind
 _rmdir
 _scanf
-bbc_set_brk_ret
-bbc_set_brk_ret_debug
+_bbc_set_brk_ret
+_bbc_set_brk_ret_debug
 _set_irq
 _setlocale
 _signal
