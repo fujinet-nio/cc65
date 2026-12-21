@@ -223,6 +223,10 @@ ifeq ($(TARGET),$(filter $(TARGET),$(GEOS)))
   SRCDIRS += $(addprefix geos-common/,$(GEOSDIRS))
 endif
 
+ifeq ($(TARGET), bbc)
+  SRCDIRS += bbc/oslib
+endif
+
 SRCDIRS += common   \
            conio    \
            dbg      \
