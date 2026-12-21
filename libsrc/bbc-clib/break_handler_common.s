@@ -20,7 +20,7 @@ ROMSEL_CURRENT  := $F4
 ROMSEL          := $FE30
 ERR_MSG_PTR     := $FD
 
-ESC_CODE        = $1B
+ESC_CODE        = $11     ; MOS error number for Escape
 
         .bss
 bh_oldbrkv:   .res 2      ; saved BRKV (or debug chain target)
