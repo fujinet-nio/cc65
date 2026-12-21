@@ -1,0 +1,10 @@
+; Dominic Beesley, 2005
+; Mark Fisher, 2026
+
+FD_MAX          =       16
+FD_START        =       3
+
+FD_FLAG_READ    =       $01
+FD_FLAG_WRITE   =       $02
+FD_FLAG_SEEKPEND=       $08
+FD_FLAG_CON     =       $10

@@ -62,7 +62,8 @@ TARGETS = agat         \
           sim65c02     \
           supervision  \
           sym1         \
-          telestrat
+          telestrat    \
+          bbc
 
 TARGETTEST = none     \
              sim6502  \

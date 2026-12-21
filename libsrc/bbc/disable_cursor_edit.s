@@ -1,0 +1,31 @@
+; Dominic Beesley, 2005
+; Mark Fisher, 2026
+
+        .export disable_cursor_edit
+        .export restore_cursor_edit
+
+        .import         OSBYTE
+        .include        "bbc.inc"
+
+        .bss
+oldcc:  .res 1
+        .code
+
+disable_cursor_edit:
+
+        ; disable cursor editing
+        lda     #osbyte_INTERPRETATION_ARROWS
+        ldx     #1
+        ldy     #0
+        jsr     OSBYTE
+        stx     oldcc
+        rts
+
+restore_cursor_edit:
+
+        ; restore cursor editing
+        lda     #osbyte_INTERPRETATION_ARROWS
+        ldx     oldcc
+        ldy     #0
+        jsr     OSBYTE
+        rts

@@ -1,0 +1,26 @@
+; Dominic Beesley, 2005
+; Mark Fisher, 2026
+;
+; Screen size variables
+
+        .export         screensize
+
+        .import         VDU_WKSP
+        .include        "bbc.inc"
+.proc   screensize
+
+        sec
+        lda     VDU_WKSP + VDUVAR_TEXT_WINDOW_TR
+        sbc     VDU_WKSP + VDUVAR_TEXT_WINDOW_BL
+        tax
+        inx
+
+        sec
+        lda     VDU_WKSP + VDUVAR_TEXT_WINDOW_BL + 1
+        sbc     VDU_WKSP + VDUVAR_TEXT_WINDOW_TR + 1
+        tay
+        iny
+
+        rts
+
+.endproc
