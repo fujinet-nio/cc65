@@ -106,7 +106,7 @@ check_current_rom:
         lda     $8000           ; Should be 0 for service ROM
         bne     not_our_rom
         lda     $8001           ; Should be 0
-        bne     not_our_rom  
+        bne     not_our_rom
         lda     $8002           ; Should be 0
         bne     not_our_rom
 

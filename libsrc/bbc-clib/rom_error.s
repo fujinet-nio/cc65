@@ -35,7 +35,7 @@ print_done:
         ; Print newline
         lda     #13
         jsr     OSWRCH
-        lda     #10  
+        lda     #10
         jsr     OSWRCH
 
         ; Simple return to OS (no complex cleanup needed in early startup)
