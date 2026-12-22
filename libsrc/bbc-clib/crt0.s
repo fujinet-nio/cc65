@@ -197,4 +197,4 @@ _cleanup_display:
         .bss
 oldeventv:      .res    2
 oldescen:       .res    1       ; was escape event enabled before?
-save_s:	        .res    1       ; save stack pointer
+save_s:         .res    1       ; save stack pointer
