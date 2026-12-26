@@ -12,7 +12,6 @@
         .export         clib_rom_slot
         .export         original_romsel
 
-        .include        "oslib/os.inc"
 
         .bss
 clib_rom_available:     .res    1       ; 0=no ROM, 1=ROM available

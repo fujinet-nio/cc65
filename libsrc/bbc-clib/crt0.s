@@ -36,8 +36,8 @@
         .import         rom_error_msg
 
         .include        "zeropage.inc"
-        .include        "oslib/os.inc"
-        .include        "oslib/osbyte.inc"
+        .import         OSBYTE, EVNTV
+        .include        "bbc.inc"
 
 ROMSEL_CURRENT  := $F4
 ROMSEL          := $FE30

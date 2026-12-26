@@ -10,7 +10,7 @@
         .export         print_error_and_exit
         .importzp       ptr1
 
-        .include "oslib/os.inc"
+        .import         OSWRCH
 
         .code
 
