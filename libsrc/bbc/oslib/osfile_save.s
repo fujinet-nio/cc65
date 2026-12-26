@@ -6,7 +6,7 @@
 ;OSLib implementation for BBC/Master Target
 ;
 
-.include "oslib/osfile.inc"
+.include "bbc.inc"
 .import osfile_alloc_block
 .import osfile_store_fn
 .import osfile_store_load

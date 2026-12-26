@@ -18,7 +18,7 @@
         .import   addysp
         .importzp c_sp, sreg
 
-        .include "oslib/osfile.inc"
+        .include "bbc.inc"
 
 ;extern os_error *xosfile_load (char const *file_name,
 ;      byte *addr,

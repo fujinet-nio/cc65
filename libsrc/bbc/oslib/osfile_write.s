@@ -23,7 +23,7 @@
         .import         addysp
         .importzp       c_sp
 
-        .include        "oslib/osfile.inc"
+        .include        "bbc.inc"
 
 .proc _osfile_write
 

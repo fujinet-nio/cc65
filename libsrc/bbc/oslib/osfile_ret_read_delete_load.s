@@ -12,8 +12,7 @@
 ;       y = size of OSFILE BLOCK + callee param size
 ;       a = OSFILE return code
         .import OSFILE
-        .include "oslib/os.inc"
-        .include "oslib/osfile.inc"
+        .include "bbc.inc"
         .import osfile_fndchk
         .import osfile_retdword
         .import osfile_retA

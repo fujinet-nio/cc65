@@ -15,7 +15,7 @@
         .import         ldaxysp
         .import         addysp
 
-        .include        "oslib/osfile.inc"
+        .include        "bbc.inc"
 
 ;extern void osfile_write_attr (char const *file_name,
 ;      fileswitch_attr attr);

@@ -15,7 +15,7 @@
         .import         ldaxysp, addysp
         .importzp       c_sp
 
-        .include        "oslib/osfile.inc"
+        .include        "bbc.inc"
 
 ;extern os_error *xosfile_read (char const *file_name,                  2
 ;      fileswitch_object_type *obj_type,                                1
